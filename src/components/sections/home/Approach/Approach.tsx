@@ -1,6 +1,6 @@
 import styles from './Approach.module.scss';
-import ProfileQuote from '@/components/ui/ProfileQuote/ProfileQuote';
-import { quotes } from '@/data/quotes';
+import ProfilePrinciple from '@/components/ui/ProfilePrinciple/ProfilePrinciple';
+import { principles } from '@/data/principles';
 
 export default function Approach() {
   return (
@@ -13,31 +13,30 @@ export default function Approach() {
               От идеи — <em>к решению.</em>
             </h2>
           </div>
-          <p>Последовательный подход помогает видеть детали, не теряя целого.</p>
         </div>
-        <div className={styles['steps']}>
-          <div>
-            <span>01</span>
+        <ol className={styles['steps']}>
+          <li>
+            <span aria-hidden="true">01</span>
             <h3>Понять</h3>
             <p>Разобраться в контексте, целях и потребностях участников.</p>
-          </div>
-          <div>
-            <span>02</span>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
             <h3>Связать</h3>
             <p>Выявить требования, зависимости и точки взаимодействия.</p>
-          </div>
-          <div>
-            <span>03</span>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
             <h3>Спроектировать</h3>
             <p>Сформировать понятное архитектурное решение и документацию.</p>
-          </div>
-          <div>
-            <span>04</span>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
             <h3>Сопроводить</h3>
             <p>Помочь команде сохранить замысел на пути к реализации.</p>
-          </div>
-        </div>
-        <ProfileQuote text={quotes.approach} variant="reverse" />
+          </li>
+        </ol>
+        <ProfilePrinciple text={principles.approach} />
       </div>
     </section>
   );

@@ -4,18 +4,18 @@ import { seo, siteUrl } from '@/data/seo';
 import { site } from '@/data/site';
 import './globals.scss';
 
-const plex = localFont({
-  src: './fonts/IBMPlexSans-Variable.ttf',
-  variable: '--font-plex',
-  weight: '100 700',
+const golos = localFont({
+  src: './fonts/GolosText.woff2',
+  variable: '--font-body',
+  weight: '400 800',
   display: 'swap',
 });
-const lora = localFont({
+const sourceSerif = localFont({
   src: [
-    { path: './fonts/Lora-Variable.ttf', style: 'normal', weight: '400 700' },
-    { path: './fonts/Lora-Italic-Variable.ttf', style: 'italic', weight: '400 700' },
+    { path: './fonts/SourceSerif4.woff2', style: 'normal', weight: '400' },
+    { path: './fonts/SourceSerif4-Italic.woff2', style: 'italic', weight: '400' },
   ],
-  variable: '--font-lora',
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${plex.variable} ${lora.variable}`}>
+    <html lang="ru" className={`${golos.variable} ${sourceSerif.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -4,7 +4,7 @@ import styles from './Hero.module.scss';
 
 export default function Hero() {
   return (
-    <section className={styles.hero} id="top">
+    <section className={styles.hero} id="top" tabIndex={-1}>
       <Image
         className={styles['hero-waves']}
         src="/assets/hero-waves.webp"

@@ -3,7 +3,7 @@ import styles from './Skills.module.scss';
 
 export default function Skills() {
   return (
-    <section className={`${styles.section} ${styles.skills}`} id="skills">
+    <section className={`${styles.section} ${styles.skills}`} id="skills" tabIndex={-1}>
       <div className={styles.wrap}>
         <div className={styles['section-heading']}>
           <div>

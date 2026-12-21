@@ -2,13 +2,19 @@
   box-sizing: border-box;
 }
 html {
+  --site-header-height: 84px;
   scroll-behavior: smooth;
+}
+@media (max-width: 1000px) {
+  html {
+    --site-header-height: 74px;
+  }
 }
 body {
   margin: 0;
   background: #061321;
   color: #eff9f8;
-  font-family: var(--font-plex), Arial, sans-serif;
+  font-family: var(--font-body), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 button,

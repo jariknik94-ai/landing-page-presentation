@@ -1,58 +1,36 @@
 @use '../../../../styles/shared';
 @include shared.base;
-.expertise {
-  background: #0a1c29;
-}
 .expertise-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 .expertise-card {
   grid-column: span 2;
-  position: relative;
-  min-height: 330px;
-  padding: 31px;
-  border: 1px solid #29505a;
-  transition: background 0.25s;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid rgba(70, 174, 175, 0.25);
+  background: #0b222d;
 }
 .expertise-card:nth-child(-n + 2) {
   grid-column: span 3;
 }
-.card-number {
-  position: absolute;
-  top: 31px;
-  right: 31px;
-  color: #8ab1b4;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.expertise-card:hover {
-  background: #10303a;
-}
 .card-icon {
-  font-size: 34px;
+  font-size: 24px;
   color: #37e4d8;
   line-height: 1;
 }
 .expertise-card h3 {
-  margin: 38px 0 14px;
+  margin: 12px 0 8px;
   font-size: 20px;
   line-height: 1.35;
   font-weight: 600;
 }
 .expertise-card p {
+  margin: 0;
   color: #b8cbce;
   font-size: 15px;
   line-height: 1.8;
-}
-.card-label {
-  display: block;
-  color: #79dbd4;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 26px;
 }
 @media (max-width: 1100px) {
   .expertise-grid {
@@ -72,12 +50,6 @@
   }
   .expertise-card:last-child {
     grid-column: auto;
-  }
-  .expertise-card {
-    min-height: auto;
-  }
-  .expertise-card h3 {
-    margin-top: 22px;
   }
 }
 
@@ -100,51 +72,41 @@
 .expertise .wrap {
   position: relative;
 }
-.expertise-grid {
-  background: transparent;
-}
-.expertise-card {
-  overflow: hidden;
-  border-color: rgba(70, 174, 175, 0.25);
-  background: linear-gradient(145deg, rgba(20, 87, 91, 0.25), rgba(4, 23, 32, 0.7) 80%);
-}
-.expertise-card::after {
-  content: '';
-  position: absolute;
-  right: -50px;
-  bottom: -95px;
-  width: 180px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(76, 211, 202, 0.13);
-  transform: rotate(45deg);
-  box-shadow: 0 0 0 22px rgba(76, 211, 202, 0.025);
-  pointer-events: none;
-}
-.expertise-card:hover {
-  background: rgba(17, 81, 84, 0.42);
-}
 .card-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(66, 220, 211, 0.27);
   background: rgba(24, 159, 151, 0.09);
-  box-shadow: inset 0 0 22px rgba(21, 187, 176, 0.07);
 }
 
+.instruction-profiles {
+  margin-top: 40px;
+}
+.instruction-profiles h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.instruction-profiles > p {
+  margin: 0 0 16px;
+  color: #adc5c9;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.instruction-list {
+  border-top: 1px solid #31525b;
+}
 .instruction-details {
-  margin-top: 34px;
-  border-top: 1px solid rgba(89, 192, 190, 0.35);
-  border-bottom: 1px solid rgba(89, 192, 190, 0.35);
+  border-bottom: 1px solid #31525b;
 }
 .instruction-details summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 0;
+  padding: 16px 0;
   color: #d5efed;
   font-weight: 600;
   cursor: pointer;
@@ -167,30 +129,9 @@
   outline: 2px solid #67ddd3;
   outline-offset: 4px;
 }
-.instruction-intro {
-  max-width: 760px;
-  margin: 0 0 24px;
-  color: #adc5c9;
-  font-size: 15px;
-  line-height: 1.75;
-}
-.instruction-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  padding-bottom: 30px;
-}
-.instruction-card {
-  min-width: 0;
-  padding: 25px;
-  border: 1px solid rgba(70, 174, 175, 0.25);
-  background: rgba(4, 23, 32, 0.56);
-}
-.instruction-card h3 {
-  margin: 0 0 10px;
-  color: #e9f8f6;
-  font-size: 19px;
-  line-height: 1.4;
+.instruction-content {
+  max-width: 76ch;
+  padding-bottom: 20px;
 }
 .instruction-role {
   margin: 0;
@@ -198,17 +139,17 @@
   font-size: 13px;
   line-height: 1.6;
 }
-.instruction-card ul {
+.instruction-content ul {
   padding-left: 19px;
   margin: 18px 0 0;
   color: #b7cbd0;
   font-size: 14px;
   line-height: 1.75;
 }
-.instruction-card li + li {
+.instruction-content li + li {
   margin-top: 9px;
 }
-.instruction-card li::marker {
+.instruction-content li::marker {
   color: #3cdbd0;
 }
 .instruction-note {
@@ -216,12 +157,4 @@
   font-size: 13px;
   line-height: 1.7;
   margin: 17px 0 0;
-}
-@media (max-width: 700px) {
-  .instruction-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .instruction-card {
-    padding: 20px;
-  }
 }

@@ -18,17 +18,8 @@
   font-size: clamp(19px, 1.6vw, 23px);
   line-height: 1.65;
 }
-.about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
-}
-.about-tags span {
-  padding: 10px 15px;
-  border: 1px solid #28515a;
-  color: #aed2d2;
-  font-size: 12px;
+.about-copy p:last-child {
+  margin-bottom: 0;
 }
 
 .about {
@@ -55,7 +46,17 @@
 .about .wrap {
   position: relative;
 }
-.about-tags span {
-  background: rgba(30, 144, 145, 0.08);
-  border-color: rgba(67, 199, 193, 0.25);
+.about h2 em {
+  display: block;
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .about .section-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+@media (max-width: 420px) {
+  .about h2 {
+    font-size: clamp(2rem, 10vw, 2.7rem);
+  }
 }
