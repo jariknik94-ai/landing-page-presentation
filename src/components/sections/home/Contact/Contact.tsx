@@ -50,20 +50,38 @@ function ContactIcon({ name }: { name: ContactIconName }) {
   );
 }
 
-const contacts: { icon: ContactIconName; label: string; href: string; external?: boolean }[] = [
-  { icon: 'phone', label: `Позвонить: ${site.phone.label}`, href: site.phone.href },
-  { icon: 'email', label: `Написать на почту: ${site.email}`, href: `mailto:${site.email}` },
-  { icon: 'telegram', label: 'Написать в Telegram', href: site.social.telegram, external: true },
-  { icon: 'vk', label: 'Открыть ВКонтакте', href: site.social.vk, external: true },
-  { icon: 'instagram', label: 'Открыть Instagram', href: site.social.instagram, external: true },
+const contacts: {
+  icon: ContactIconName;
+  name: string;
+  label: string;
+  href: string;
+  external?: boolean;
+}[] = [
+  {
+    icon: 'telegram',
+    name: 'Telegram',
+    label: 'Telegram — написать Владимиру',
+    href: site.social.telegram,
+    external: true,
+  },
+  { icon: 'email', name: 'Почта', label: `Почта — ${site.email}`, href: `mailto:${site.email}` },
+  { icon: 'phone', name: 'Звонок', label: `Звонок — ${site.phone.label}`, href: site.phone.href },
+  { icon: 'vk', name: 'ВК', label: 'ВК — ВКонтакте', href: site.social.vk, external: true },
+  {
+    icon: 'instagram',
+    name: 'Instagram',
+    label: 'Instagram',
+    href: site.social.instagram,
+    external: true,
+  },
 ];
 
 export default function Contact() {
   return (
-    <section className={styles.contact} id="contact">
+    <section className={styles.contact} id="contact" tabIndex={-1}>
       <div className={`${styles.wrap} ${styles['contact-inner']}`}>
         <div className={styles['contact-heading']}>
-          <p className={styles.eyebrow}>На связи</p>
+          <p className={styles.eyebrow}>Контакты</p>
           <h2>
             Будем
             <br />
@@ -81,22 +99,13 @@ export default function Contact() {
         </div>
         <div className={styles['contact-copy']}>
           <p>
-            Буду рад рассказать о своём опыте и обсудить профессиональные возможности в системном
-            анализе, архитектуре и кибербезопасности.
+            Готов обсудить вакансии в системном анализе, архитектуре и кибербезопасности и подробнее
+            рассказать об опыте на собеседовании.
           </p>
-          <a
-            className={`${styles.button} ${styles['button-primary']}`}
-            href={site.social.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Написать в Telegram
-          </a>
         </div>
         <div className={styles['contact-aside']}>
-          <span className={styles['contact-label']}>Контакты и социальные сети</span>
           <div className={styles['contact-buttons']}>
-            {contacts.map(({ icon, label, href, external }) => (
+            {contacts.map(({ icon, name, label, href, external }) => (
               <a
                 className={styles['contact-button']}
                 key={icon}
@@ -106,7 +115,10 @@ export default function Contact() {
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
               >
-                <ContactIcon name={icon} />
+                <span className={styles['contact-icon']}>
+                  <ContactIcon name={icon} />
+                </span>
+                {name}
               </a>
             ))}
           </div>

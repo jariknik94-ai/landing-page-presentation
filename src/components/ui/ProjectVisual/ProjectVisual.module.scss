@@ -2,7 +2,7 @@
   display: grid;
   place-items: center;
   position: relative;
-  min-height: 170px;
+  min-height: var(--project-visual-min-height, 170px);
   overflow: hidden;
   color: #66e5da;
   background:

@@ -37,15 +37,15 @@ export default function Home() {
         Перейти к содержимому
       </a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
-        <Expertise />
-        <Projects />
         <Experience />
+        <Projects />
+        <Expertise />
         <Skills />
-        <Credentials />
         <Approach />
+        <Credentials />
         <Contact />
       </main>
       <Footer />

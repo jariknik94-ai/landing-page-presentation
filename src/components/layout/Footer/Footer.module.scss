@@ -10,8 +10,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  color: #85a4ac;
-  font-size: 11px;
+  color: #a9c1c7;
+  font-size: 13px;
 }
 .footer-inner > a:last-child {
   color: #d3e7e5;
@@ -23,7 +23,7 @@
   gap: 17px;
   color: #edf7f5;
   text-decoration: none;
-  font-family: var(--font-lora), Georgia, serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: 16px;
 }
 .brand-mark {
@@ -44,6 +44,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
+}
+.footer-inner .back-to-top:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .back-to-top svg {
   color: #2ee2d5;

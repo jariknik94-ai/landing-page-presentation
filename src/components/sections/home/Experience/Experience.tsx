@@ -21,7 +21,7 @@ const employers = experience.reduce<{ company: string; positions: Position[] }[]
 
 export default function Experience() {
   return (
-    <section className={`${styles.section} ${styles.experience}`} id="experience">
+    <section className={`${styles.section} ${styles.experience}`} id="experience" tabIndex={-1}>
       <div className={styles.wrap}>
         <div className={styles['section-heading']}>
           <div>
@@ -30,10 +30,7 @@ export default function Experience() {
               Опыт <em>работы.</em>
             </h2>
           </div>
-          <p>
-            Роли и зоны ответственности в банковских технологиях, корпоративных системах и развитии
-            бизнес-процессов.
-          </p>
+          <p>Роли в банковских технологиях, корпоративных системах и развитии бизнес-процессов.</p>
         </div>
         <div className={styles['career-layout']}>
           <div className={styles.portrait}>
@@ -42,7 +39,7 @@ export default function Experience() {
               alt="Владимир Скворцов"
               width={800}
               height={1200}
-              sizes="(max-width: 700px) 54vw, (max-width: 1366px) and (orientation: portrait) 260px, (max-width: 1500px) 100vw, 1392px"
+              sizes="(max-width: 700px) 144px, (max-width: 1366px) and (orientation: portrait) 260px, (max-width: 1500px) 100vw, 1392px"
             />
           </div>
           <div className={styles.timeline}>
@@ -57,11 +54,18 @@ export default function Experience() {
                     className={styles['timeline-item']}
                     key={`${position.company}-${position.period}`}
                   >
-                    <span className={styles['timeline-date']}>{position.period}</span>
                     <h4 className={styles['timeline-role']}>{position.role}</h4>
+                    <span className={styles['timeline-date']}>{position.period}</span>
                     <p>{position.summary}</p>
+                    {'projectId' in position && (
+                      <a className={styles['project-link']} href={`#${position.projectId}`}>
+                        Смотреть кейс <span aria-hidden="true">↓</span>
+                      </a>
+                    )}
                     <details className={styles.details}>
-                      <summary>Подробнее о работе</summary>
+                      <summary aria-label={`Подробнее о работе: ${position.role}`}>
+                        Подробнее
+                      </summary>
                       <ul>
                         {position.details.map((item) => (
                           <li key={item}>{item}</li>
