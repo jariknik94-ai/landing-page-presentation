@@ -9,6 +9,7 @@ const golos = localFont({
   variable: '--font-body',
   weight: '400 800',
   display: 'swap',
+  preload: false,
 });
 const sourceSerif = localFont({
   src: [
@@ -17,6 +18,7 @@ const sourceSerif = localFont({
   ],
   variable: '--font-display',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {

@@ -86,6 +86,44 @@
   background: #9afff4;
 }
 
+.resume-downloads {
+  max-width: 440px;
+  margin-top: 32px;
+}
+.resume-downloads h3 {
+  margin: 0 0 12px;
+  color: #e7f6f4;
+  font-size: 17px;
+  font-weight: 600;
+}
+.resume-downloads ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resume-downloads li {
+  border-top: 1px solid #31525b;
+}
+.resume-downloads li:last-child {
+  border-bottom: 1px solid #31525b;
+}
+.resume-downloads a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 8px;
+  color: #a4e7e1;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+.resume-downloads small {
+  color: #b7cfd2;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
 @media (max-width: 700px) {
   .contact {
     padding: 85px 0;
@@ -164,6 +202,15 @@
   object-position: center bottom;
   filter: saturate(0.92) contrast(1.03);
   mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+@media (701px <= width <= 1000px) {
+  .portrait {
+    display: grid;
+    align-items: center;
+  }
+  .portrait img {
+    height: auto;
+  }
 }
 .contact-heading,
 .contact-copy,

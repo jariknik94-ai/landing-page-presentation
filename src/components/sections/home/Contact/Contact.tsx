@@ -76,6 +76,12 @@ const contacts: {
   },
 ];
 
+const resumes = [
+  { title: 'Системный аналитик', file: 'vladimir-skvortsov-system-analyst.pdf' },
+  { title: 'Архитектор решений', file: 'vladimir-skvortsov-solution-architect.pdf' },
+  { title: 'Эксперт по кибербезопасности', file: 'vladimir-skvortsov-cybersecurity.pdf' },
+];
+
 export default function Contact() {
   return (
     <section className={styles.contact} id="contact" tabIndex={-1}>
@@ -121,6 +127,18 @@ export default function Contact() {
                 {name}
               </a>
             ))}
+          </div>
+          <div className={styles['resume-downloads']}>
+            <h3>Скачать резюме</h3>
+            <ul>
+              {resumes.map(({ title, file }) => (
+                <li key={file}>
+                  <a href={`/resumes/${file}`} type="application/pdf" download>
+                    <span>{title}</span> <small>PDF</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

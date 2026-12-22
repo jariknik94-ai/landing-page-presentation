@@ -14,11 +14,20 @@ export default function Projects() {
               Проекты <em>и результаты.</em>
             </h2>
           </div>
-          <p>Сбер, «Транснефть-Технологии» и аэропорт Домодедово.</p>
+          <p>
+            Цифровые финансы, архитектура безопасности, корпоративные системы и бизнес-процессы.
+          </p>
         </div>
         <div className={styles['project-list']}>
           {publishedCases.map((project) => (
-            <article className={styles.project} key={project.id} id={project.id} tabIndex={-1}>
+            <article
+              className={
+                'flow' in project ? `${styles.project} ${styles.featured}` : styles.project
+              }
+              key={project.id}
+              id={project.id}
+              tabIndex={-1}
+            >
               <header className={styles['project-heading']}>
                 <p className={styles['project-category']}>
                   {project.company} · {project.category}
@@ -26,18 +35,17 @@ export default function Projects() {
                 <h3>{project.title}</h3>
                 <p className={styles['project-role']}>{project.role}</p>
               </header>
-              <div className={styles['project-visual']}>
-                <ProjectVisual variant={project.visual} />
-              </div>
               <div className={styles['project-content']}>
-                <div className={styles['project-result']}>
-                  <h4>Главный результат</h4>
-                  <p>{project.result}</p>
-                </div>
                 <h4>Задача</h4>
                 <p>{project.task}</p>
+                <h4>Что сделал Владимир</h4>
+                <p>{project.solution}</p>
+                <div className={styles['project-result']}>
+                  <h4>Результат</h4>
+                  <p>{project.result}</p>
+                </div>
                 <details className={styles['project-details']}>
-                  <summary>Вклад в проект</summary>
+                  <summary>Другие задачи в проекте</summary>
                   <ul>
                     {project.contributions.map((contribution) => (
                       <li key={contribution}>{contribution}</li>
@@ -45,6 +53,7 @@ export default function Projects() {
                   </ul>
                 </details>
               </div>
+              {'flow' in project && <ProjectVisual {...project.flow} />}
             </article>
           ))}
         </div>

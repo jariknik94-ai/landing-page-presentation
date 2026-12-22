@@ -99,6 +99,7 @@
   border-top: 1px solid #31525b;
 }
 .instruction-details {
+  @include shared.disclosure-marker;
   border-bottom: 1px solid #31525b;
 }
 .instruction-details summary {
@@ -110,20 +111,6 @@
   color: #d5efed;
   font-weight: 600;
   cursor: pointer;
-  list-style: none;
-}
-.instruction-details summary::-webkit-details-marker {
-  display: none;
-}
-.instruction-details summary::after {
-  content: '+';
-  flex: none;
-  color: #52ddd2;
-  font-size: 24px;
-  font-weight: 400;
-}
-.instruction-details[open] summary::after {
-  content: '−';
 }
 .instruction-details summary:focus-visible {
   outline: 2px solid #67ddd3;

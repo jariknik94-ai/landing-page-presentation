@@ -1,33 +1,64 @@
 .visual {
-  display: grid;
-  place-items: center;
-  position: relative;
-  min-height: var(--project-visual-min-height, 170px);
-  overflow: hidden;
-  color: #66e5da;
+  margin: 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #2e636a;
   background:
-    radial-gradient(ellipse at 50% 55%, rgba(16, 177, 174, 0.21), transparent 65%),
-    linear-gradient(145deg, #0a2b36, #061b28);
+    linear-gradient(rgba(99, 196, 190, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(99, 196, 190, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    #0a2330;
 }
 
-.visual::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(92, 210, 201, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(92, 210, 201, 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse, #000, transparent 80%);
+.visual figcaption {
+  max-width: 22ch;
+  margin-bottom: 20px;
+  color: #e8f7f5;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.15;
 }
 
-.diagram {
+.steps {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 24px;
+  list-style: none;
+  border-inline-start: 1px solid #437a80;
+}
+
+.steps li {
   position: relative;
-  width: min(90%, 300px);
-  height: auto;
-  stroke: currentColor;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px rgba(40, 218, 208, 0.32));
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #31545b;
+  background: #102c37;
+  line-height: 1.45;
+}
+
+.steps li::before {
+  position: absolute;
+  top: 20px;
+  inset-inline-start: -24px;
+  width: 23px;
+  height: 1px;
+  background: #437a80;
+  content: '';
+}
+
+.steps li:last-child {
+  border-color: #51c7bf;
+  background: #103b43;
+}
+
+.steps strong {
+  color: #edf9f7;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.steps span {
+  color: #bfd9db;
+  font-size: 14px;
 }
