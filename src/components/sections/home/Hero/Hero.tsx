@@ -64,7 +64,7 @@ export default function Hero() {
             alt="Владимир Скворцов"
             width={1672}
             height={941}
-            sizes="(max-width: 364px) 356px, (max-width: 727px) 98vw, (max-width: 1000px) 712px, 1400px"
+            sizes="(min-width: 800px) and (max-width: 1100px) and (min-height: 501px) and (max-height: 900px) 1180px, (max-width: 364px) 356px, (max-width: 727px) 98vw, (max-width: 1000px) 712px, 1400px"
             loading="eager"
             fetchPriority="high"
           />

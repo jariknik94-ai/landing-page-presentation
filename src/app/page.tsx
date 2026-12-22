@@ -40,8 +40,8 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <About />
-        <Experience />
         <Projects />
+        <Experience />
         <Expertise />
         <Skills />
         <Approach />

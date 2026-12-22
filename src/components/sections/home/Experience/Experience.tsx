@@ -4,6 +4,8 @@ import styles from './Experience.module.scss';
 
 type Position = (typeof experience)[number];
 
+const highlightedRoles = experience.filter((position) => 'specialization' in position);
+
 const employers = experience.reduce<{ company: string; positions: Position[] }[]>(
   (groups, position) => {
     const last = groups[groups.length - 1];
@@ -30,8 +32,18 @@ export default function Experience() {
               Опыт <em>работы.</em>
             </h2>
           </div>
-          <p>Роли в банковских технологиях, корпоративных системах и развитии бизнес-процессов.</p>
+          <p>От моделирования бизнес-процессов до архитектуры банковских систем.</p>
         </div>
+        <ul className={styles['career-highlights']} aria-label="Ключевые роли">
+          {highlightedRoles.map((position) => (
+            <li key={position.id}>
+              <a href={`#${position.id}`}>
+                <strong>{position.specialization}</strong>
+                <span>{position.role}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <div className={styles['career-layout']}>
           <div className={styles.portrait}>
             <Image
@@ -39,7 +51,7 @@ export default function Experience() {
               alt="Владимир Скворцов"
               width={800}
               height={1200}
-              sizes="(max-width: 700px) 144px, (max-width: 1366px) and (orientation: portrait) 260px, (max-width: 1500px) 100vw, 1392px"
+              sizes="(max-width: 700px) min(54vw, 144px, 37svh), (max-width: 1366px) and (orientation: portrait) min(260px, 34svh), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) 39vw, min(66vw, 800px)"
             />
           </div>
           <div className={styles.timeline}>
@@ -52,14 +64,16 @@ export default function Experience() {
                 {employer.positions.map((position) => (
                   <section
                     className={styles['timeline-item']}
-                    key={`${position.company}-${position.period}`}
+                    id={position.id}
+                    key={position.id}
+                    tabIndex={-1}
                   >
                     <h4 className={styles['timeline-role']}>{position.role}</h4>
                     <span className={styles['timeline-date']}>{position.period}</span>
                     <p>{position.summary}</p>
                     {'projectId' in position && (
                       <a className={styles['project-link']} href={`#${position.projectId}`}>
-                        Смотреть кейс <span aria-hidden="true">↓</span>
+                        Смотреть кейс <span aria-hidden="true">↑</span>
                       </a>
                     )}
                     <details className={styles.details}>

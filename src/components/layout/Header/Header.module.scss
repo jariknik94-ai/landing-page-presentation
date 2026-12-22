@@ -32,7 +32,7 @@
 }
 .nav {
   display: flex;
-  gap: clamp(22px, 3vw, 45px);
+  gap: clamp(16px, 2vw, 32px);
   align-items: center;
 }
 .nav a {
@@ -44,20 +44,27 @@
 .nav a:hover {
   color: #29e3d4;
 }
-.menu-toggle {
-  display: none;
+.nav a[aria-current='location'] {
+  color: #4af0e2;
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+.mobile-menu {
+  display: none;
 }
 @media (max-width: 1000px) {
   .brand {
     font-size: 17px;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+    flex: none;
+  }
+  .site-header:not([data-enhanced]):has(.mobile-menu[open]) {
+    position: relative;
   }
   .menu-toggle {
     display: flex;
@@ -67,17 +74,24 @@
     gap: 8px;
     min-width: 48px;
     min-height: 48px;
-    background: none;
-    border: 0;
+    list-style: none;
     cursor: pointer;
   }
-  .menu-toggle > span:not(.sr-only) {
+  .menu-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .menu-toggle > span {
     width: 25px;
     height: 1px;
     background: #e6f6f4;
   }
-  .nav {
-    display: none;
+  .mobile-menu[open] .menu-toggle > span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+  .mobile-menu[open] .menu-toggle > span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+  .mobile-nav {
     position: absolute;
     top: var(--site-header-height);
     right: 0;
@@ -87,14 +101,11 @@
     background: #081e2b;
     padding: 12px 20px 16px;
     border-bottom: 1px solid #1c676d;
-  }
-  .nav.is-open {
-    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
   }
-  .nav a {
+  .mobile-nav a {
     display: flex;
     align-items: center;
     flex-shrink: 0;
@@ -114,8 +125,5 @@
     width: 34px;
     height: 34px;
     flex-basis: 34px;
-  }
-  .menu-toggle {
-    flex: 0 0 auto;
   }
 }

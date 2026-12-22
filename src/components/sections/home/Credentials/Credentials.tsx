@@ -8,7 +8,7 @@ const credentialGroups = [
 
 export default function Credentials() {
   return (
-    <section className={`${styles.section} ${styles.credentials}`} id="education">
+    <section className={`${styles.section} ${styles.credentials}`} id="education" tabIndex={-1}>
       <div className={styles.wrap}>
         <div className={styles['credentials-inner']}>
           <div>

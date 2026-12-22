@@ -1,3 +1,27 @@
+@mixin disclosure-marker {
+  > summary {
+    list-style: none;
+  }
+  > summary::-webkit-details-marker {
+    display: none;
+  }
+  > summary::after {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: #52ddd2;
+    background:
+      linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+  }
+  &[open] > summary::after {
+    background-size:
+      12px 2px,
+      0 0;
+  }
+}
+
 @mixin base {
   .wrap {
     width: min(100% - 96px, 1392px);

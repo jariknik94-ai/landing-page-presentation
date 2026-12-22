@@ -4,7 +4,7 @@ import { principles } from '@/data/principles';
 
 export default function Approach() {
   return (
-    <section className={styles['section'] + ' ' + styles['approach']}>
+    <section className={styles['section'] + ' ' + styles['approach']} id="approach" tabIndex={-1}>
       <div className={styles['wrap']}>
         <div className={styles['section-heading']}>
           <div>
