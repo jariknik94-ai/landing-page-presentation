@@ -4,13 +4,16 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: vs-profile-deploy
+  group: vs-profile-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,14 +26,17 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: bash -n deploy/release.sh
       - run: npm run format:check
       - run: npm run build
         env:
           SITE_URL: https://vs-profile.ru
       - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
 
   deploy:
-    if: ${{ vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     needs: check
     runs-on: ubuntu-latest
     steps:
@@ -63,17 +69,10 @@ jobs:
             set -eu
             cd /var/www/landing-page-presentation
             git fetch origin main
-            git reset --hard "$DEPLOY_SHA"
-            npm ci --include=dev --prefer-offline --no-audit
-            SITE_URL=https://vs-profile.ru npm run build
-            sudo -n systemctl restart vs-profile
-            systemctl is-active --quiet vs-profile
-            for attempt in 1 2 3 4 5; do
-              if curl --fail --silent --show-error --max-time 5 --output /dev/null http://127.0.0.1:3100/; then
-                echo "Website is responding."
-                exit 0
-              fi
-              sleep 2
-            done
-            echo "Website did not respond after restart." >&2
-            exit 1
+            current_sha=$(git rev-parse FETCH_HEAD)
+            if [ "$DEPLOY_SHA" != "$current_sha" ]; then
+              printf '%s\n' 'Skipping an outdated deployment. A newer commit is on main.'
+              exit 0
+            fi
+            release_script=$(git show "${DEPLOY_SHA}:deploy/release.sh")
+            printf '%s\n' "$release_script" | bash -s -- "$DEPLOY_SHA"

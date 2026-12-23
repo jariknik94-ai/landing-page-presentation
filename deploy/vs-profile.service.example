@@ -5,7 +5,7 @@ After=network.target
 [Service]
 Type=simple
 User=deploy-user
-WorkingDirectory=/var/www/landing-page-presentation
+WorkingDirectory=/var/www/landing-page-presentation/current
 Environment=NODE_ENV=production
 ExecStart=/usr/bin/npm run start -- --hostname 127.0.0.1 --port 3100
 Restart=on-failure

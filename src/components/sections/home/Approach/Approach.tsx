@@ -33,7 +33,7 @@ export default function Approach() {
           <li>
             <span aria-hidden="true">04</span>
             <h3>Сопроводить</h3>
-            <p>Помочь команде сохранить замысел на пути к реализации.</p>
+            <p>Сверить реализацию с требованиями и участвовать в приёмке.</p>
           </li>
         </ol>
         <ProfilePrinciple text={principles.approach} />

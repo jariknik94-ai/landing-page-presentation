@@ -1,10 +1,11 @@
-import { experience } from '@/data/resume';
+import { experience, publishedCases } from '@/data/resume';
 import Image from 'next/image';
 import styles from './Experience.module.scss';
 
 type Position = (typeof experience)[number];
 
 const highlightedRoles = experience.filter((position) => 'specialization' in position);
+const projectById = new Map(publishedCases.map((project) => [project.id, project]));
 
 const employers = experience.reduce<{ company: string; positions: Position[] }[]>(
   (groups, position) => {
@@ -61,33 +62,42 @@ export default function Experience() {
                 key={`${employer.company}-${employer.positions[0].period}`}
               >
                 <h3>{employer.company}</h3>
-                {employer.positions.map((position) => (
-                  <section
-                    className={styles['timeline-item']}
-                    id={position.id}
-                    key={position.id}
-                    tabIndex={-1}
-                  >
-                    <h4 className={styles['timeline-role']}>{position.role}</h4>
-                    <span className={styles['timeline-date']}>{position.period}</span>
-                    <p>{position.summary}</p>
-                    {'projectId' in position && (
-                      <a className={styles['project-link']} href={`#${position.projectId}`}>
-                        Смотреть кейс <span aria-hidden="true">↑</span>
-                      </a>
-                    )}
-                    <details className={styles.details}>
-                      <summary aria-label={`Подробнее о работе: ${position.role}`}>
-                        Подробнее
-                      </summary>
-                      <ul>
-                        {position.details.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  </section>
-                ))}
+                {employer.positions.map((position) => {
+                  const project =
+                    'projectId' in position ? projectById.get(position.projectId) : undefined;
+
+                  return (
+                    <section
+                      className={styles['timeline-item']}
+                      id={position.id}
+                      key={position.id}
+                      tabIndex={-1}
+                    >
+                      <h4 className={styles['timeline-role']}>{position.role}</h4>
+                      <span className={styles['timeline-date']}>{position.period}</span>
+                      <p>{position.summary}</p>
+                      {project && (
+                        <a
+                          className={styles['project-link']}
+                          href={`#${project.id}`}
+                          aria-label={`Смотреть кейс «${project.title}»`}
+                        >
+                          Смотреть кейс <span aria-hidden="true">↑</span>
+                        </a>
+                      )}
+                      <details className={styles.details}>
+                        <summary aria-label={`Подробнее о работе: ${position.role}`}>
+                          Подробнее
+                        </summary>
+                        <ul>
+                          {position.details.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    </section>
+                  );
+                })}
               </article>
             ))}
           </div>

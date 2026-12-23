@@ -83,7 +83,12 @@
   .menu-toggle > span {
     width: 25px;
     height: 1px;
-    background: #e6f6f4;
+    border-top: 1px solid #e6f6f4;
+  }
+  @media (forced-colors: active) {
+    .menu-toggle > span {
+      border-color: CanvasText;
+    }
   }
   .mobile-menu[open] .menu-toggle > span:first-child {
     transform: translateY(4.5px) rotate(45deg);
