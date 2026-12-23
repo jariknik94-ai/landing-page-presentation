@@ -171,6 +171,8 @@ export const cases = [
   },
 ] as const;
 
+export const publishedCases = cases.filter((project) => project.status === 'published');
+
 export const skillGroups = [
   {
     title: 'Архитектура',

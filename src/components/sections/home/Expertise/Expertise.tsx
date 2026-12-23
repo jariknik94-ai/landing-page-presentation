@@ -58,8 +58,7 @@ export default function Expertise() {
         </div>
         <ProfilePrinciple text={principles.expertise} />
         <div className={styles['instruction-profiles']}>
-          <h3>Должностные профили</h3>
-          <p>Функции и требования по направлениям из должностных инструкций.</p>
+          <h3>Функции по должностным инструкциям</h3>
           <div className={styles['instruction-list']}>
             {instructionProfiles.map((profile) => (
               <details

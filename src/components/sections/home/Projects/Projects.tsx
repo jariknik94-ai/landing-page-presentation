@@ -1,8 +1,6 @@
-import { cases } from '@/data/resume';
+import { publishedCases } from '@/data/resume';
 import ProjectVisual from '@/components/ui/ProjectVisual/ProjectVisual';
 import styles from './Projects.module.scss';
-
-const publishedCases = cases.filter((project) => project.status === 'published');
 
 export default function Projects() {
   return (
@@ -36,14 +34,14 @@ export default function Projects() {
                 <p className={styles['project-role']}>{project.role}</p>
               </header>
               <div className={styles['project-content']}>
-                <h4>Задача</h4>
-                <p>{project.task}</p>
-                <h4>Что сделал Владимир</h4>
-                <p>{project.solution}</p>
                 <div className={styles['project-result']}>
                   <h4>Результат</h4>
                   <p>{project.result}</p>
                 </div>
+                <h4>Задача</h4>
+                <p>{project.task}</p>
+                <h4>Что сделал</h4>
+                <p>{project.solution}</p>
                 <details className={styles['project-details']}>
                   <summary>Другие задачи в проекте</summary>
                   <ul>

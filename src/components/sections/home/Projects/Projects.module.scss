@@ -78,10 +78,6 @@
   font-weight: 600;
 }
 
-.project-content > h4:first-child {
-  margin-top: 0;
-}
-
 .project p,
 .project ul {
   max-width: 66ch;
@@ -102,7 +98,6 @@
 }
 
 .project-result {
-  margin-top: 16px;
   border-left: 2px solid #54d6cb;
   padding: 8px 12px;
   background: #11323d;
@@ -153,6 +148,10 @@
 }
 
 @media (max-width: 740px) {
+  .projects {
+    padding-block: 48px 72px;
+  }
+
   .project-list {
     grid-template-columns: minmax(0, 1fr);
   }

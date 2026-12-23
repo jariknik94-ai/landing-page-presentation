@@ -42,12 +42,11 @@ export default function Hero() {
             </p>
           </div>
           <p className={styles['hero-description']}>
-            Проектирую ИТ-решения, прорабатываю требования и интеграции, учитываю риски
-            информационной безопасности.
+            Проектирую ИТ-решения и интеграции, уточняю требования и учитываю риски безопасности.
           </p>
           <div className={styles['hero-actions']}>
             <a className={`${styles.button} ${styles['button-primary']}`} href="#contact">
-              Написать
+              Связаться
             </a>
             <a className={styles['text-link']} href="#projects">
               Посмотреть результаты{' '}
@@ -64,7 +63,7 @@ export default function Hero() {
             alt="Владимир Скворцов"
             width={1672}
             height={941}
-            sizes="(min-width: 800px) and (max-width: 1100px) and (min-height: 501px) and (max-height: 900px) 1180px, (max-width: 364px) 356px, (max-width: 727px) 98vw, (max-width: 1000px) 712px, 1400px"
+            sizes="(min-width: 480px) and (max-height: 540px) and (orientation: landscape) 712px, (min-width: 800px) and (max-width: 1100px) and (min-height: 541px) and (max-height: 900px) 1180px, (max-width: 364px) 356px, (max-width: 727px) 98vw, (max-width: 1000px) 712px, 1400px"
             loading="eager"
             fetchPriority="high"
           />
